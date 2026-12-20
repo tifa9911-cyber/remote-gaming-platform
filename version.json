@@ -1,6 +1,1 @@
-{
-  "version": "0.7.0",
-  "url": "https://github.com/tifa9911-cyber/remote-gaming-platform/releases/download/v0.7.0/rgp-update-v0.7.0.zip",
-  "notes": "Complete redesign: sidebar navigation, dashboard, session screen, app picker, notifications — same engine, premium interface.",
-  "sha256": "d005f745e97e630bc51b7b70bfbdeb0ffc53603ada4b8e959566f5df6fc62ec0"
-}
+{"version": "0.8.0", "url": "https://github.com/tifa9911-cyber/remote-gaming-platform/releases/download/v0.8.0/rgp-update-v0.8.0.zip", "notes": "Updater rebuilt: reliable GitHub detection, verified downloads, separate updater process with backup and automatic rollback.", "sha256": "c602918467517b4efffb17f316e801084486edc7398f2af37be30bb27a718560"}
