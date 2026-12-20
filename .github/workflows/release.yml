@@ -1,0 +1,39 @@
+name: Release Windows App
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Download the app source package attached to this release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ github.event.release.tag_name }}" --pattern "rgp-source.zip" --dir .
+          Expand-Archive -Path rgp-source.zip -DestinationPath src -Force
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: src/client
+        run: npm install
+      - name: Build Windows installer + app (electron-builder)
+        working-directory: src/client
+        run: npx electron-builder --win --publish never
+      - name: Make portable zip
+        shell: pwsh
+        run: |
+          $v = "${{ github.event.release.tag_name }}".TrimStart('v')
+          Compress-Archive -Path src/client/dist/win-unpacked -DestinationPath "RemoteGamingPlatform-Portable-$v-x64.zip"
+      - name: Upload installer + update metadata to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ github.event.release.tag_name }}".TrimStart('v')
+          gh release upload "${{ github.event.release.tag_name }}" "src/client/dist/RemoteGamingPlatform-Setup-$v-x64.exe" "src/client/dist/RemoteGamingPlatform-Setup-$v-x64.exe.blockmap" "src/client/dist/latest.yml" "RemoteGamingPlatform-Portable-$v-x64.zip" --clobber
