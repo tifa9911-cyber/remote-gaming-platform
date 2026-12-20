@@ -1,6 +1,6 @@
 {
-  "version": "0.6.1",
-  "url": "https://github.com/tifa9911-cyber/remote-gaming-platform/releases/download/v0.6.1/rgp-update-v0.6.1.zip",
-  "notes": "New End everything button (stops session + server), cleaner interface: local controls hide in ONLINE mode.",
-  "sha256": "c353c2f4f9ba73a336735093a90b0b89c8fa900787f1d52ff33c28afaa96c96c"
+  "version": "0.6.2",
+  "url": "https://github.com/tifa9911-cyber/remote-gaming-platform/releases/download/v0.6.2/rgp-update-v0.6.2.zip",
+  "notes": "Fully automatic updates: new versions download and install themselves. Fixed installer reliability.",
+  "sha256": "e55e7fd9fa41b51440ae0c77f9609951295fe2799299b04085be88e3f7f98b81"
 }
